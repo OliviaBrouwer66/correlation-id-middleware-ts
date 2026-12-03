@@ -44,3 +44,10 @@ Node lowercases all incoming header names, so the middleware compares against a 
 | `headerName`     | `'x-correlation-id'`| Request/response header name.                        |
 | `propertyName`   | `'correlationId'`   | Name of the non-enumerable property attached to `req`.|
 | `generate`       | `uuid`              | Factory called when no valid ID is incoming.         |
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
